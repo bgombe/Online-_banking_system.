@@ -33,11 +33,17 @@ public class SavingsAccount extends Account {
     
     @Override
     public void withdraw(double amount) throws InsufficientFundsException {
-        super.withdraw(amount);
-        // Check minimum balance after withdrawal
-        if (getBalance() < minimumBalance) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Withdrawal amount must be positive");
+        }
+        if (amount > getBalance()) {
+            throw new InsufficientFundsException("Insufficient funds. Balance: " + getBalance());
+        }
+        if (getBalance() - amount < minimumBalance) {
             throw new InsufficientFundsException(
                 "Withdrawal would bring balance below minimum of $" + minimumBalance);
         }
+        setBalance(getBalance() - amount);
+        addTransaction(new model.Transaction("WITHDRAWAL", amount, "Withdrawal from savings account"));
     }
 }

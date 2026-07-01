@@ -37,6 +37,7 @@ public class AccountDAO {
     }
     
     private void saveAllAccounts(List<Account> accounts) {
+        createDataFolder();
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(ACCOUNT_FILE))) {
             oos.writeObject(accounts);
         } catch (IOException e) {
@@ -68,10 +69,18 @@ public class AccountDAO {
     }
     
     private void saveAllUsers(List<User> users) {
+        createDataFolder();
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(USER_FILE))) {
             oos.writeObject(users);
         } catch (IOException e) {
             System.err.println("Error saving users: " + e.getMessage());
+        }
+    }
+
+    private void createDataFolder() {
+        File folder = new File("data");
+        if (!folder.exists()) {
+            folder.mkdirs();
         }
     }
 }

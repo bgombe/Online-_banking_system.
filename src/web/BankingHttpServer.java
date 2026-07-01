@@ -2,20 +2,19 @@ package web;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
-import dao.AccountDAO;
 import exceptions.AccountNotFoundException;
-
 import exceptions.InsufficientFundsException;
 import model.Account;
 import model.Transaction;
 import model.User;
 import service.AuthenticationService;
 import service.BankingService;
-import service.TransactionService;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.io.File;
+import java.io.FileInputStream;
 import java.net.InetSocketAddress;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
@@ -31,20 +30,16 @@ public class BankingHttpServer {
     private static final int PORT = 8080; // http://localhost:8080
 
     private final BankingService bankingService;
-    // moved declarations above
     private final AuthenticationService authService;
-    private final TransactionService transactionService;
-    private final AccountDAO accountDAO;
 
     public BankingHttpServer() {
         this.bankingService = new BankingService();
         this.authService = new AuthenticationService();
-        this.transactionService = new TransactionService();
-        this.accountDAO = new AccountDAO();
     }
 
     public void start() throws IOException {
         HttpServer server = HttpServer.create(new InetSocketAddress(PORT), 0);
+        server.createContext("/", this::handleStaticFiles);
         server.createContext("/api/login", this::handleLogin);
         server.createContext("/api/logout", this::handleLogout);
         server.createContext("/api/register", this::handleRegister);
@@ -57,6 +52,73 @@ public class BankingHttpServer {
         server.setExecutor(Executors.newCachedThreadPool());
         server.start();
         System.out.println("HTTP server started at http://localhost:" + PORT);
+    }
+
+    private void handleStaticFiles(HttpExchange exchange) throws IOException {
+        if (!"GET".equalsIgnoreCase(exchange.getRequestMethod())) {
+            sendText(exchange, 405, "Method not allowed");
+            return;
+        }
+
+        String path = exchange.getRequestURI().getPath();
+        if (path.equals("/")) {
+            serveFile(exchange, "frontend/index.html", "text/html; charset=utf-8");
+            return;
+        }
+
+        if (path.startsWith("/frontend/")) {
+            String relative = path.substring(1);
+            String contentType = contentType(relative);
+            serveFile(exchange, relative, contentType);
+            return;
+        }
+
+        if (path.startsWith("/api/")) {
+            sendJson(exchange, 404, map("message", "Not found"));
+            return;
+        }
+
+        String relative = "frontend" + path;
+        serveFile(exchange, relative, contentType(relative));
+    }
+
+    private void serveFile(HttpExchange exchange, String relativePath, String contentType) throws IOException {
+        File file = new File(relativePath);
+        if (!file.exists() || file.isDirectory()) {
+            sendText(exchange, 404, "Not found");
+            return;
+        }
+
+        byte[] bytes;
+        try (FileInputStream fis = new FileInputStream(file)) {
+            bytes = fis.readAllBytes();
+        }
+
+        exchange.getResponseHeaders().set("Content-Type", contentType);
+        exchange.sendResponseHeaders(200, bytes.length);
+        try (OutputStream os = exchange.getResponseBody()) {
+            os.write(bytes);
+        }
+    }
+
+    private void sendText(HttpExchange exchange, int status, String text) throws IOException {
+        byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
+        exchange.getResponseHeaders().set("Content-Type", "text/plain; charset=utf-8");
+        exchange.sendResponseHeaders(status, bytes.length);
+        try (OutputStream os = exchange.getResponseBody()) {
+            os.write(bytes);
+        }
+    }
+
+    private static String contentType(String path) {
+        String lower = path.toLowerCase();
+        if (lower.endsWith(".html")) return "text/html; charset=utf-8";
+        if (lower.endsWith(".css")) return "text/css; charset=utf-8";
+        if (lower.endsWith(".js")) return "application/javascript; charset=utf-8";
+        if (lower.endsWith(".json")) return "application/json; charset=utf-8";
+        if (lower.endsWith(".png")) return "image/png";
+        if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) return "image/jpeg";
+        return "application/octet-stream";
     }
 
     private void handleLogin(HttpExchange exchange) throws IOException {

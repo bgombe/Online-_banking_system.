@@ -7,115 +7,180 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="app">
-    <header>
-      <h1>Shuru Banking System</h1>
-      <p id="status">Loading...</p>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1>Shuru Banking System</h1>
+        <p class="subtitle">A small step-by-step banking demo for login, registration, and basic account actions.</p>
+      </div>
+      <p id="status" class="status-pill">Step 1 of 5</p>
     </header>
 
-    <section class="card" id="authCard">
-      <h2>Login / Register</h2>
+    <section class="screen" id="welcomeScreen">
+      <p class="eyebrow">Step 1</p>
+      <h2>Start here</h2>
+      <p class="lead">Pick the path you want to follow. The screens stay short and clear on purpose.</p>
+      <div class="choice-row">
+        <button type="button" class="primary" id="goLoginBtn">Log in</button>
+        <button type="button" id="goRegisterBtn">Create account</button>
+      </div>
+    </section>
 
-      <div class="grid">
+    <section class="screen" id="loginScreen" hidden>
+      <p class="eyebrow">Step 2</p>
+      <h2>Log in</h2>
+      <p class="lead">Enter your username and password to open the dashboard.</p>
+      <form id="loginForm" class="form-stack">
         <label>
           Username
-          <input id="username" type="text" autocomplete="username" />
+          <input id="loginUsername" type="text" autocomplete="username" />
         </label>
         <label>
           Password
-          <input id="password" type="password" autocomplete="current-password" />
+          <input id="loginPassword" type="password" autocomplete="current-password" />
         </label>
-      </div>
-
-      <div class="grid">
-        <label>
-          Full name (register)
-          <input id="fullName" type="text" />
-        </label>
-        <label>
-          Email (register)
-          <input id="email" type="email" />
-        </label>
-      </div>
-
-      <div class="grid">
-        <label>
-          Account type (SAVINGS/CURRENT)
-          <select id="accountType">
-            <option value="SAVINGS">SAVINGS</option>
-            <option value="CURRENT">CURRENT</option>
-          </select>
-        </label>
-        <label>
-          Initial deposit (register)
-          <input id="initialDeposit" type="number" min="0" step="0.01" value="100" />
-        </label>
-      </div>
-
-      <button class="primary" id="loginBtn">Login</button>
-      <button id="registerBtn">Register</button>
-
-      <div class="row">
-        <button class="danger" id="logoutBtn" disabled>Logout</button>
-      </div>
-
-      <pre class="output" id="authOut"></pre>
+        <div class="choice-row">
+          <button type="button" id="loginBackBtn" class="ghost">Back</button>
+          <button type="submit" class="primary">Continue</button>
+        </div>
+      </form>
+      <p class="note" id="loginNote"></p>
     </section>
 
-    <section class="card" id="actionsCard" style="display:none">
-      <h2>Account Operations</h2>
-
-      <div class="row">
-        <button id="checkBalanceBtn">Check Balance</button>
-      </div>
-
-      <div class="grid">
+    <section class="screen" id="registerProfileScreen" hidden>
+      <p class="eyebrow">Step 2</p>
+      <h2>Create account, part 1</h2>
+      <p class="lead">Start with the person details first. We keep the form split so it is easier to read.</p>
+      <form id="registerProfileForm" class="form-stack">
         <label>
-          Deposit amount
-          <input id="depositAmount" type="number" min="0" step="0.01" />
-        </label>
-        <button id="depositBtn" class="primary">Deposit</button>
-      </div>
-
-      <div class="grid">
-        <label>
-          Withdraw amount
-          <input id="withdrawAmount" type="number" min="0" step="0.01" />
-        </label>
-        <button id="withdrawBtn" class="primary">Withdraw</button>
-      </div>
-
-      <div class="grid">
-        <label>
-          Transfer from account
-          <input id="fromAccount" type="text" />
+          Full name
+          <input id="profileFullName" type="text" autocomplete="name" />
         </label>
         <label>
-          Transfer to account
-          <input id="toAccount" type="text" />
+          Email
+          <input id="profileEmail" type="email" autocomplete="email" />
         </label>
-      </div>
-      <div class="grid">
-        <label>
-          Transfer amount
-          <input id="transferAmount" type="number" min="0" step="0.01" />
-        </label>
-        <button id="transferBtn" class="primary">Transfer</button>
-      </div>
-
-      <div class="row">
-        <label class="inline">
-          View transactions
-          <input id="txAccountNumber" type="text" />
-        </label>
-        <button id="historyBtn">Fetch</button>
-      </div>
-
-      <pre class="output" id="actionsOut"></pre>
+        <div class="choice-row">
+          <button type="button" id="profileBackBtn" class="ghost">Back</button>
+          <button type="submit" class="primary">Next</button>
+        </div>
+      </form>
+      <p class="note" id="profileNote"></p>
     </section>
-  </div>
+
+    <section class="screen" id="registerAccountScreen" hidden>
+      <p class="eyebrow">Step 3</p>
+      <h2>Create account, part 2</h2>
+      <p class="lead">Choose the login details and account type, then create the account.</p>
+      <form id="registerAccountForm" class="form-stack">
+        <label>
+          Username
+          <input id="accountUsername" type="text" autocomplete="username" />
+        </label>
+        <label>
+          Password
+          <input id="accountPassword" type="password" autocomplete="new-password" />
+        </label>
+        <div class="field-grid">
+          <label>
+            Account type
+            <select id="accountType">
+              <option value="SAVINGS">SAVINGS</option>
+              <option value="CURRENT">CURRENT</option>
+            </select>
+          </label>
+          <label>
+            Initial deposit
+            <input id="initialDeposit" type="number" min="0" step="0.01" value="100" />
+          </label>
+        </div>
+        <div class="choice-row">
+          <button type="button" id="accountBackBtn" class="ghost">Back</button>
+          <button type="submit" class="primary">Create account</button>
+        </div>
+      </form>
+      <p class="note" id="accountNote"></p>
+    </section>
+
+    <section class="screen" id="successScreen" hidden>
+      <p class="eyebrow">Step 4</p>
+      <h2>Account created</h2>
+      <p class="lead" id="successText"></p>
+      <div class="summary">
+        <p><span>Account number</span><strong id="successAccountNumber">-</strong></p>
+        <p><span>Account type</span><strong id="successAccountType">-</strong></p>
+      </div>
+      <div class="choice-row">
+        <button type="button" id="successHomeBtn" class="ghost">Start over</button>
+        <button type="button" id="successDashboardBtn" class="primary">Open dashboard</button>
+      </div>
+    </section>
+
+    <section class="screen" id="dashboardScreen" hidden>
+      <p class="eyebrow">Step 5</p>
+      <h2>Dashboard</h2>
+      <p class="lead">Use the account number here to check balances or move money.</p>
+
+      <div class="summary" id="dashboardSummary">
+        <p><span>Status</span><strong id="dashboardStatusText">Ready</strong></p>
+        <p><span>Account number</span><strong id="dashboardAccountNumber">-</strong></p>
+      </div>
+
+      <div class="stack">
+        <button id="checkBalanceBtn" type="button">Check balance</button>
+
+        <div class="tool-row">
+          <label>
+            Deposit amount
+            <input id="depositAmount" type="number" min="0" step="0.01" />
+          </label>
+          <button id="depositBtn" type="button" class="primary">Deposit</button>
+        </div>
+
+        <div class="tool-row">
+          <label>
+            Withdraw amount
+            <input id="withdrawAmount" type="number" min="0" step="0.01" />
+          </label>
+          <button id="withdrawBtn" type="button" class="primary">Withdraw</button>
+        </div>
+
+        <div class="field-grid">
+          <label>
+            From account
+            <input id="fromAccount" type="text" />
+          </label>
+          <label>
+            To account
+            <input id="toAccount" type="text" />
+          </label>
+        </div>
+
+        <div class="tool-row">
+          <label>
+            Transfer amount
+            <input id="transferAmount" type="number" min="0" step="0.01" />
+          </label>
+          <button id="transferBtn" type="button" class="primary">Transfer</button>
+        </div>
+
+        <div class="tool-row">
+          <label>
+            View transactions
+            <input id="txAccountNumber" type="text" />
+          </label>
+          <button id="historyBtn" type="button">Fetch</button>
+        </div>
+
+        <div class="choice-row">
+          <button id="logoutBtn" type="button" class="ghost">Sign out</button>
+        </div>
+
+        <pre class="output" id="actionsOut"></pre>
+      </div>
+    </section>
+  </main>
 
   <script src="app.js"></script>
 </body>
 </html>
-
