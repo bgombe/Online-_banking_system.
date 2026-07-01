@@ -1,0 +1,84 @@
+:root{
+  --bg:#0b1220;
+  --card:#111b33;
+  --text:#e7eefc;
+  --muted:#9fb0d0;
+  --primary:#2f7df6;
+  --danger:#e5484d;
+  --border:rgba(255,255,255,.10);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  background: radial-gradient(1200px 600px at 20% 0%, rgba(47,125,246,.35), transparent 55%), var(--bg);
+  color:var(--text);
+}
+.app{
+  max-width: 980px;
+  margin: 32px auto;
+  padding: 0 16px;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:16px;
+  margin-bottom:16px;
+}
+header h1{margin:0; font-size:28px}
+header p{margin:0; color:var(--muted)}
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  margin-top: 14px;
+}
+.card h2{margin:0 0 12px 0; font-size:18px}
+.grid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:12px;
+  margin: 10px 0 12px;
+}
+@media (max-width: 720px){
+  .grid{grid-template-columns:1fr}
+}
+label{display:flex; flex-direction:column; gap:6px; color:var(--muted); font-size:13px}
+input, select{
+  background: rgba(255,255,255,.03);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:10px 12px;
+  color:var(--text);
+  outline:none;
+}
+.row{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:10px}
+button{
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:10px 14px;
+  background: rgba(255,255,255,.03);
+  color:var(--text);
+  cursor:pointer;
+}
+button.primary{background: rgba(47,125,246,.18); border-color: rgba(47,125,246,.5)}
+button.danger{background: rgba(229,72,77,.18); border-color: rgba(229,72,77,.5)}
+button.primary:hover{filter:brightness(1.05)}
+button:disabled{opacity:.5; cursor:not-allowed}
+.output{
+  background: rgba(0,0,0,.25);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px;
+  color:#cfe1ff;
+  overflow:auto;
+  max-height: 280px;
+  margin-top: 12px;
+  white-space: pre-wrap;
+}
+label.inline{flex-direction:row; align-items:center; justify-content:space-between}
+label.inline input{flex:1}
+
